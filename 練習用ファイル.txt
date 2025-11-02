@@ -1,0 +1,3 @@
+これはGitコマンドの練習用ファイルです。
+実際に変更して、git status、git add、git commitを試してみましょう！
+
