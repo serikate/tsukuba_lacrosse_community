@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>筑波大学女子ラクロス部 - OG・現役プラットフォーム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdfd',
+                            100: '#ccf7f9',
+                            200: '#99eff3',
+                            300: '#66e7ed',
+                            400: '#52ebfa',
+                            500: '#52ebfa',
+                            600: '#42d4e8',
+                            700: '#32bdd6',
+                            800: '#22a6c4',
+                            900: '#128fb2',
+                        },
+                        accent: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            300: '#d8b4fe',
+                            400: '#c084fc',
+                            500: '#a82bcd',
+                            600: '#9333ea',
+                            700: '#7c3aed',
+                            800: '#6b21a8',
+                            900: '#581c87',
+                        },
+                        tsukuba: {
+                            blue: '#52ebfa',
+                            purple: '#a82bcd',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-primary-500 to-accent-500 shadow-lg">
+        <div class="max-w-2xl mx-auto px-4 py-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md">
+                    <span class="text-2xl">🥍</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white">
+                        筑波大学女子ラクロス部
+                    </h1>
+                    <p class="text-sm text-primary-100">OG・現役プラットフォーム</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b sticky top-0 z-10 shadow-sm">
+        <div class="max-w-2xl mx-auto px-4">
+            <div class="flex space-x-8">
+                <button onclick="showTab('home')" id="home-tab" class="py-4 px-1 border-b-2 font-medium text-sm border-primary-500 text-primary-600 flex items-center space-x-2">
+                    <span>🏠</span>
+                    <span>タイムライン</span>
+                </button>
+                <button onclick="showTab('games')" id="games-tab" class="py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-primary-600 hover:border-primary-300 flex items-center space-x-2">
+                    <span>🏆</span>
+                    <span>試合情報</span>
+                </button>
+                <button onclick="showTab('profile')" id="profile-tab" class="py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-primary-600 hover:border-primary-300 flex items-center space-x-2">
+                    <span>👤</span>
+                    <span>プロフィール</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-2xl mx-auto px-4 py-6">
+        <!-- Home Tab -->
+        <div id="home-content" class="tab-content">
+            <!-- Post Button -->
+            <div class="mb-6">
+                <button onclick="showPostForm()" class="w-full bg-gradient-to-r from-primary-500 to-accent-500 hover:from-primary-600 hover:to-accent-600 text-white font-medium py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center space-x-3 transform hover:scale-105">
+                    <span class="text-xl">📸</span>
+                    <span class="text-lg">練習・日常をシェア</span>
+                    <span class="text-sm opacity-90">🥍</span>
+                </button>
+            </div>
+
+            <!-- Posts Timeline -->
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+                    <!-- Post Header -->
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary-100 to-accent-100 rounded-full flex items-center justify-center shadow-sm">
+                            <span class="text-primary-600 font-bold text-lg">テ</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-gray-900">テストユーザー</h3>
+                            <div class="flex items-center space-x-2 text-sm text-gray-500">
+                                <span>1期</span>
+                                <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                                <span>現役</span>
+                                <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                                <span>🥍</span>
+                            </div>
+                        </div>
+                        <div class="text-xs text-gray-400">
+                            たった今
+                        </div>
+                    </div>
+
+                    <!-- Post Content -->
+                    <div class="mb-4">
+                        <p class="text-gray-900 mb-3">今日の練習お疲れ様でした！</p>
+                    </div>
+
+                    <!-- Reactions -->
+                    <div class="flex items-center space-x-4 mb-4">
+                        <button onclick="addReaction('👍')" class="flex items-center space-x-1 px-3 py-2 rounded-full text-sm bg-gradient-to-r from-primary-50 to-accent-50 hover:from-primary-100 hover:to-accent-100 border border-primary-200 hover:border-primary-300 transition-all duration-200">
+                            <span class="text-lg">👍</span>
+                            <span class="text-primary-700 font-medium">0</span>
+                        </button>
+                        <button onclick="addReaction('👏')" class="flex items-center space-x-1 px-3 py-2 rounded-full text-sm bg-gradient-to-r from-primary-50 to-accent-50 hover:from-primary-100 hover:to-accent-100 border border-primary-200 hover:border-primary-300 transition-all duration-200">
+                            <span class="text-lg">👏</span>
+                            <span class="text-primary-700 font-medium">0</span>
+                        </button>
+                        <button onclick="addReaction('🔥')" class="flex items-center space-x-1 px-3 py-2 rounded-full text-sm bg-gradient-to-r from-primary-50 to-accent-50 hover:from-primary-100 hover:to-accent-100 border border-primary-200 hover:border-primary-300 transition-all duration-200">
+                            <span class="text-lg">🔥</span>
+                            <span class="text-primary-700 font-medium">0</span>
+                        </button>
+                        <button onclick="addReaction('❤️')" class="flex items-center space-x-1 px-3 py-2 rounded-full text-sm bg-gradient-to-r from-primary-50 to-accent-50 hover:from-primary-100 hover:to-accent-100 border border-primary-200 hover:border-primary-300 transition-all duration-200">
+                            <span class="text-lg">❤️</span>
+                            <span class="text-primary-700 font-medium">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Tab -->
+        <div id="games-content" class="tab-content hidden">
+            <div class="space-y-6">
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">今後の試合</h2>
+                    <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-3">
+                                    <span class="text-2xl">🏆</span>
+                                    <h3 class="font-semibold text-gray-900 text-lg">春季大会</h3>
+                                </div>
+                                <div class="space-y-2 text-sm text-gray-600">
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-primary-500">📅</span>
+                                        <span>2024年3月15日（金）</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-primary-500">🕐</span>
+                                        <span>14:00</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-primary-500">📍</span>
+                                        <span>筑波大学グラウンド</span>
+                                    </div>
+                                    <div class="text-sm">
+                                        <span class="font-medium text-gray-700">対戦相手: </span>
+                                        <span class="text-primary-600 font-medium">早稲田大学</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <span class="px-3 py-1 text-xs font-medium rounded-full bg-gradient-to-r from-primary-100 to-accent-100 text-primary-800 border border-primary-200">
+                                    🏠 ホーム
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profile-content" class="tab-content hidden">
+            <div class="space-y-6">
+                <div class="text-center">
+                    <div class="w-28 h-28 bg-gradient-to-br from-primary-100 to-accent-100 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <span class="text-primary-600 font-bold text-3xl">テ</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">
+                        テストユーザー
+                    </h2>
+                    <div class="flex items-center justify-center space-x-2 text-gray-600 mb-1">
+                        <span class="font-medium">1期</span>
+                        <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                        <span class="font-medium">現役</span>
+                        <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                        <span class="text-lg">🥍</span>
+                    </div>
+                    <p class="text-sm text-primary-600 font-medium">筑波大学女子ラクロス部</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="text-xl">👤</span>
+                        <h3 class="text-lg font-semibold text-gray-900">プロフィール情報</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-gray-600 font-medium">名前</span>
+                            <span class="font-semibold text-gray-900">テストユーザー</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-gray-600 font-medium">期</span>
+                            <span class="font-semibold text-primary-600">1期</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-gray-600 font-medium">立場</span>
+                            <span class="font-semibold text-accent-600">現役</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-gray-600 font-medium">メールアドレス</span>
+                            <span class="font-semibold text-gray-900">test@example.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 hover:shadow-lg transition-shadow duration-300">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="text-xl">📊</span>
+                        <h3 class="text-lg font-semibold text-gray-900">活動統計</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-4 bg-gradient-to-br from-primary-50 to-accent-50 rounded-lg border border-primary-100">
+                            <div class="text-3xl font-bold text-primary-600 mb-1">1</div>
+                            <div class="text-sm text-gray-600 font-medium">投稿数</div>
+                        </div>
+                        <div class="text-center p-4 bg-gradient-to-br from-primary-50 to-accent-50 rounded-lg border border-primary-100">
+                            <div class="text-3xl font-bold text-accent-600 mb-1">0</div>
+                            <div class="text-sm text-gray-600 font-medium">リアクション数</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab switching
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('button[id$="-tab"]').forEach(tab => {
+                tab.className = tab.className.replace('border-primary-500 text-primary-600', 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-content').classList.remove('hidden');
+            
+            // Add active class to selected tab
+            const activeTab = document.getElementById(tabName + '-tab');
+            activeTab.className = activeTab.className.replace('border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300', 'border-primary-500 text-primary-600');
+        }
+
+        // Post form
+        function showPostForm() {
+            alert('投稿機能は準備中です！');
+        }
+
+        // Reactions
+        function addReaction(emoji) {
+            const button = event.target.closest('button');
+            const countSpan = button.querySelector('span:last-child');
+            let count = parseInt(countSpan.textContent);
+            
+            if (button.classList.contains('bg-blue-100')) {
+                // Remove reaction
+                count--;
+                button.classList.remove('bg-blue-100', 'text-blue-600');
+                button.classList.add('bg-gray-100', 'text-gray-600');
+            } else {
+                // Add reaction
+                count++;
+                button.classList.remove('bg-gray-100', 'text-gray-600');
+                button.classList.add('bg-blue-100', 'text-blue-600');
+            }
+            
+            countSpan.textContent = count;
+        }
+    </script>
+</body>
+</html>
